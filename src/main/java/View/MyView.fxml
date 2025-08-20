@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuItem?>
+<?import View.MazeDisplayer?>
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" onKeyPressed="#keyPressed" stylesheets="@MyView.css" fx:controller="View.MyViewController">
+    <left>
+        <VBox prefHeight="200.0" prefWidth="178.0" spacing="5.0" BorderPane.alignment="CENTER">
+            <children>
+                <GridPane>
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                    </columnConstraints>
+                    <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                        <RowConstraints />
+                    </rowConstraints>
+                    <Label text="Maze rows:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label text="Maze columns:" textFill="WHITE" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <TextField fx:id="txtfld_rowsNum" disable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                    <TextField fx:id="txtfld_colsNum" disable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                    <Button fx:id="btn_generateMaze" onAction="#generateMaze" prefHeight="25.0" prefWidth="167.0" text="Generate Maze" textAlignment="CENTER" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="2" />
+                    <Button fx:id="btn_solveMaze" onAction="#solveMaze" disable="true" prefHeight="25.0" prefWidth="167.0" text="Solve Maze" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="3" />
+                    <Label text="Player Row:" textFill="#f8f6f6" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                    <Label text="Player Column:" textFill="#fffefe" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                    <Label fx:id="lbl_playerRow" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                    <Label fx:id="lbl_playerCol" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                </GridPane>
+            </children>
+            <padding>
+                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+            </padding>
+        </VBox>
+    </left>
+    <top>
+        <VBox BorderPane.alignment="CENTER">
+            <children>
+                <MenuBar>
+                    <menus>
+                        <Menu mnemonicParsing="false" text="File">
+                            <items>
+                                <MenuItem fx:id="newMaze" mnemonicParsing="false" onAction="#New" text="New" />
+                                <MenuItem fx:id="SaveMaze" mnemonicParsing="false" onAction="#Save" text="Save" />
+                                <MenuItem fx:id="LoadMaze" mnemonicParsing="false" onAction="#Load" text="Load" />
+                            </items>
+                        </Menu>
+                        <Menu mnemonicParsing="false" text="Options">
+                            <items>
+                                <MenuItem mnemonicParsing="false" onAction="#openConfigurations" text="Properties" />
+                            </items>
+                        </Menu>
+                        <Menu mnemonicParsing="false" text="Help" onAction="#Help">
+                            <items>
+                                <MenuItem mnemonicParsing="false" onAction="#Help" text="Game Instructions" />
+                            </items></Menu>
+                        <Menu mnemonicParsing="false" text="About">
+                            <items>
+                                <MenuItem mnemonicParsing="false" onAction="#About" text="Information" />
+                            </items>
+                        </Menu>
+                        <Menu id="exitMenu" mnemonicParsing="false" text="Exit">
+                            <items>
+                                <MenuItem id="exitGame" mnemonicParsing="false" onAction="#Exit" text="Exit The Game" />
+                            </items>
+                        </Menu>
+                    </menus>
+                </MenuBar>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <Pane fx:id="pane" onScroll="#setOnScroll" style="-fx-background-image: url(Images/darkSpaceBackground.png); -fx-background-size: cover;" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+            </BorderPane.margin>
+            <children>
+                <MazeDisplayer fx:id="mazeDisplayer" imageF15="resources/Images/F15.jpg" height="561.0" imageFinish="resources/Images/Haminai.jpg" imageSolution="resources/Images/Missile.jpg" imageWall="resources/Images/Radar.jpg" imageF16="resources/Images/F16.jpg" imageF35="resources/Images/F35.jpg" onMouseClicked="#mouseClicked" onMouseDragged="#mouseDragged" width="600.0" BorderPane.alignment="CENTER" />
+            </children>
+            <padding>
+                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+            </padding>
+        </Pane>
+    </center>
+    <bottom>
+        <Button onAction="#MuteMaze" prefHeight="25.0" prefWidth="167.0" text="Mute" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="4" />
+    </bottom>
+</BorderPane>

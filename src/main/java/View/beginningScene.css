@@ -1,0 +1,17 @@
+.root{
+    -fx-background-size: cover;
+}
+Button{
+    -fx-text-fill: black;
+    -fx-border-color: white;
+    -fx-background-color: orange;
+    -fx-border-style: solid;
+    -fx-border-width: 0px 0px 2px 0px;
+}
+Button:hover{
+    -fx-text-fill: white;
+    -fx-border-color: transparent;
+    -fx-background-color: black;
+    -fx-border-style: solid;
+    -fx-border-width: 0px 0px 2px 0px;
+}
